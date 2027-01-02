@@ -41,3 +41,8 @@ Set `SAFE_CHAIN_MINIMUM_PACKAGE_AGE_EXCLUSIONS` on the install step. Do not remo
 1. Take the new release tag and the `install-safe-chain.sh` checksum from the Safe Chain README.
 2. Update both defaults in `safe-chain/action.yml` in a single PR.
 3. Repositories with Dependabot `github-actions` updates get the new commit SHA as a PR. Update the others by hand.
+
+## Local verification
+
+Run `bash scripts/verify.sh metadata` to check the Safe Chain release tag, SHA-256 format, and Bash syntax in the composite action. The check skips the installer.
+Pass the full commit SHA as the last argument to require a clean checkout at that commit. Pull request CI runs the same script and records the SHA and result.
